@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins);
+  --font-heading: var(--font-poppins);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* NavbatOl brand tokens */
+  --color-navy: var(--navy);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-error: var(--destructive);
+  --color-state: var(--state);
+  --color-state-soft: var(--state-soft);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-card-hover: 0 8px 28px -12px rgb(17 17 19 / 0.16);
+  --shadow-float: 0 12px 32px -10px rgb(17 17 19 / 0.35);
+  --color-mint: var(--mint);
+  --color-sage: var(--sage);
+}
+
+:root {
+  /* Visual language follows the NavbatOl mobile app: monochrome black actions,
+     light gray canvas, white rounded cards, soft mint rating pills. */
+  --background: #f4f5f9;
+  --foreground: #111113;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #111113;
+  --popover: #ffffff;
+  --popover-foreground: #111113;
+  --primary: #0b0b0c;
+  --primary-hover: #2a2a2e;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f3f6;
+  --secondary-foreground: #111113;
+  --muted: #f2f3f6;
+  --muted-foreground: #74777f;
+  --accent: #f2f3f6;
+  --accent-foreground: #111113;
+  --destructive: #dc2626;
+  --border: #eceef2;
+  --input: #e4e6eb;
+  --ring: #0b0b0c;
+  --radius: 1rem;
+
+  --navy: #0b0b0c;
+  --brand-50: #f2f3f6;
+  --brand-100: #e6e8ed;
+  --subtle: #74777f;
+  --faint: #a3a7af;
+  --success: #16a34a;
+  --success-soft: #dff5e3;
+  --warning: #f5a524;
+  --warning-soft: #fff7e6;
+  --state: #2f6b45;
+  --state-soft: #e3ede5;
+  --mint: #dff5e3;
+  --sage: #e3ede5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-foreground;
+  }
+  ::selection {
+    background: var(--brand-100);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
