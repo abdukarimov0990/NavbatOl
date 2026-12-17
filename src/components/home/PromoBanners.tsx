@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { CalendarClock, Landmark, Rocket, type LucideIcon } from "lucide-react"
+import { CalendarClock, Landmark, Rocket, Scissors, type LucideIcon } from "lucide-react"
 import { SafeImage } from "@/components/shared/SafeImage"
 
 const slides: { title: string; subtitle: string; Icon: LucideIcon; href: string; image: string; cta: string }[] = [
@@ -9,6 +9,14 @@ const slides: { title: string; subtitle: string; Icon: LucideIcon; href: string;
     Icon: Rocket,
     href: "/about",
     image: "/images/doctors/m1.jpg",
+    cta: "Ko‘rish",
+  },
+  {
+    title: "Sartaroshxona va salonlar",
+    subtitle: "Ustaga navbatni kutmasdan oling",
+    Icon: Scissors,
+    href: "/clinics?category=beauty",
+    image: "/images/photos/barber-fade.jpg",
     cta: "Ko‘rish",
   },
   {
@@ -33,7 +41,7 @@ const slides: { title: string; subtitle: string; Icon: LucideIcon; href: string;
 export function PromoBanners() {
   return (
     <section aria-label="Takliflar" className="-mx-4 sm:-mx-6 lg:mx-0">
-      <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:scroll-px-6 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
+      <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:scroll-px-6 sm:px-6 lg:grid lg:grid-cols-2 lg:gap-5 xl:grid-cols-4 lg:overflow-visible lg:px-0">
         {slides.map(({ title, subtitle, Icon, href, image, cta }) => (
           <li key={href} className="w-[85%] shrink-0 snap-start sm:w-[60%] lg:w-auto">
             <div className="relative flex h-full min-h-[172px] items-center gap-3 rounded-3xl bg-sage p-5 sm:p-6">

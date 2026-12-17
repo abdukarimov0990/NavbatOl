@@ -13,6 +13,8 @@ import {
   FlaskConical,
   ScanLine,
   Hospital,
+  Scissors,
+  Sparkles,
 } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -37,23 +39,28 @@ import { toast } from "sonner"
 
 export const mainNav = [
   { href: "/", label: "Bosh sahifa" },
-  { href: "/doctors", label: "Shifokorlar" },
-  { href: "/clinics", label: "Klinikalar" },
+  { href: "/doctors", label: "Mutaxassislar" },
+  { href: "/clinics", label: "Muassasalar" },
+  { href: "/clinics?category=beauty", label: "Salonlar" },
   { href: "/clinics?ownership=state", label: "Davlat muassasalari" },
 ] as const
 
 const clinicMenu = [
   { href: "/clinics?type=private-clinic", label: "Xususiy klinikalar", Icon: Building2 },
+  { href: "/clinics?type=barbershop", label: "Sartaroshxonalar", Icon: Scissors },
+  { href: "/clinics?type=beauty-salon", label: "Go‘zallik salonlari", Icon: Sparkles },
   { href: "/clinics?type=diagnostic-center", label: "Diagnostika markazlari", Icon: ScanLine },
   { href: "/clinics?type=laboratory", label: "Laboratoriyalar", Icon: FlaskConical },
   { href: "/clinics?ownership=state", label: "Davlat muassasalari", Icon: Hospital },
 ]
 
-function isActive(pathname: string, ownership: string | null, href: string) {
+function isActive(pathname: string, params: URLSearchParams, href: string) {
   const path = href.split("?")[0]
   const isClinics = pathname === "/clinics" || pathname.startsWith("/clinics/")
-  if (href.includes("ownership=state")) return pathname === "/clinics" && ownership === "state"
-  if (path === "/clinics") return isClinics && ownership !== "state"
+  const special = params.get("ownership") === "state" || params.get("category") === "beauty"
+  if (href.includes("ownership=state")) return pathname === "/clinics" && params.get("ownership") === "state"
+  if (href.includes("category=beauty")) return pathname === "/clinics" && params.get("category") === "beauty"
+  if (path === "/clinics") return isClinics && !special
   if (path === "/") return pathname === "/"
   return pathname === path || pathname.startsWith(`${path}/`)
 }
@@ -62,7 +69,7 @@ function isActive(pathname: string, ownership: string | null, href: string) {
 function ActiveMarker({ href }: { href: string }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  if (!isActive(pathname, searchParams.get("ownership"), href)) return null
+  if (!isActive(pathname, new URLSearchParams(searchParams.toString()), href)) return null
   return <span data-active className="absolute inset-x-3 -bottom-[17px] h-0.5 rounded-full bg-black" />
 }
 

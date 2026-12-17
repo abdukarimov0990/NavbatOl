@@ -12,6 +12,12 @@ import {
   Stethoscope,
   Venus,
   Droplets,
+  Scissors,
+  WandSparkles,
+  Sparkles,
+  Hand,
+  Flower2,
+  Brush,
 } from "lucide-react"
 import type { SpecialtyId } from "@/types"
 
@@ -28,6 +34,12 @@ export const specialtyIcons: Record<SpecialtyId, LucideIcon> = {
   urolog: Droplets,
   endokrinolog: Activity,
   laboratoriya: FlaskConical,
+  sartarosh: Scissors,
+  stilist: WandSparkles,
+  kosmetolog: Sparkles,
+  manikyur: Hand,
+  massaj: Flower2,
+  vizajist: Brush,
 }
 
 export function SpecialtyIcon({ id, className }: { id: SpecialtyId; className?: string }) {

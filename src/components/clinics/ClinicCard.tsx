@@ -1,5 +1,6 @@
+import { isBeautyInstitution } from "@/data/clinics"
 import Link from "next/link"
-import { Clock, MapPin, Stethoscope } from "lucide-react"
+import { Clock, MapPin, Stethoscope, UsersRound } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { InstitutionBadge } from "@/components/shared/Badges"
 import { FavoriteButton } from "@/components/shared/FavoriteButton"
@@ -67,8 +68,12 @@ export function ClinicCard({ clinic, className }: { clinic: Clinic; className?: 
           </div>
           <div className="flex items-center gap-2">
             <dt className="sr-only">Shifokorlar soni</dt>
-            <Stethoscope className="size-4 shrink-0 text-faint" aria-hidden />
-            <dd>{clinic.doctorCount} nafar shifokor</dd>
+            {isBeautyInstitution(clinic) ? (
+              <UsersRound className="size-4 shrink-0 text-faint" aria-hidden />
+            ) : (
+              <Stethoscope className="size-4 shrink-0 text-faint" aria-hidden />
+            )}
+            <dd>{clinic.doctorCount} nafar {isBeautyInstitution(clinic) ? "usta" : "shifokor"}</dd>
           </div>
         </dl>
 

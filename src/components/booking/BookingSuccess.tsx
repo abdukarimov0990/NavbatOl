@@ -37,7 +37,7 @@ export function BookingSuccess() {
               Navbatlarim
             </Link>
             <Link href="/doctors" className={buttonVariants({ variant: "outline" })}>
-              Shifokor topish
+              Mutaxassis topish
             </Link>
           </>
         }

@@ -1,12 +1,13 @@
-import { clinics } from "@/data/clinics"
+import { clinics, getInstitutionCategory } from "@/data/clinics"
 import { getDoctorsByClinic } from "@/data/doctors"
 import { getNextAvailable } from "@/lib/schedule"
 import { matches } from "@/lib/utils"
 import { getSpecialtyName } from "@/data/specialties"
-import type { Clinic, InstitutionType, SpecialtyId } from "@/types"
+import type { Clinic, InstitutionType, ServiceCategory, SpecialtyId } from "@/types"
 
 export interface ClinicFilterValues {
   q: string
+  category: ServiceCategory | ""
   type: InstitutionType | ""
   ownership: "state" | "private" | ""
   region: string
@@ -22,6 +23,7 @@ export interface ClinicFilterValues {
 
 export const FILTER_KEYS = [
   "q",
+  "category",
   "type",
   "ownership",
   "region",
@@ -37,10 +39,12 @@ export const FILTER_KEYS = [
 
 export function parseClinicFilters(params: URLSearchParams): ClinicFilterValues {
   const ownership = params.get("ownership")
+  const category = params.get("category")
   const view = params.get("view")
   const sort = params.get("sort")
   return {
     q: params.get("q") ?? "",
+    category: category === "medical" || category === "beauty" ? category : "",
     type: (params.get("type") as InstitutionType) ?? "",
     ownership: ownership === "state" || ownership === "private" ? ownership : "",
     region: params.get("region") ?? "",
@@ -73,6 +77,7 @@ export function filterClinics(f: ClinicFilterValues, now: Date | null): Clinic[]
       const hay = [c.name, c.address, c.city, c.district, ...c.services, ...c.specialties.map(getSpecialtyName)]
       if (!matches(hay, f.q)) return false
     }
+    if (f.category && getInstitutionCategory(c.type) !== f.category) return false
     if (f.type && c.type !== f.type) return false
     if (f.ownership && c.ownership !== f.ownership) return false
     if (f.region && c.region !== f.region) return false
@@ -93,6 +98,6 @@ export function filterClinics(f: ClinicFilterValues, now: Date | null): Clinic[]
 }
 
 export function countActiveFilters(f: ClinicFilterValues) {
-  return [f.type, f.ownership, f.region, f.city, f.district, f.rating, f.specialty, f.open, f.available].filter(Boolean)
+  return [f.category, f.type, f.ownership, f.region, f.city, f.district, f.rating, f.specialty, f.open, f.available].filter(Boolean)
     .length
 }

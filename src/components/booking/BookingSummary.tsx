@@ -1,5 +1,6 @@
+import { providerName, getDoctorCategory } from "@/data/doctors"
 import { Building2, CalendarDays, Clock, MapPin, Phone, Stethoscope, UserRound, Wallet, Video, House } from "lucide-react"
-import { appointmentTypeMeta } from "@/data/appointments"
+import { getAppointmentTypeMeta } from "@/data/appointments"
 import { getSpecialtyName } from "@/data/specialties"
 import { formatLongDate } from "@/lib/schedule"
 import { cn, formatConsultPrice, formatPhone } from "@/lib/utils"
@@ -34,13 +35,13 @@ interface BookingSummaryProps {
 export function BookingSummary({ doctor, clinic, type, date, time, patient, onEdit, className }: BookingSummaryProps) {
   const TypeIcon = appointmentTypeIcon[type]
   const rows: { label: string; value: string; Icon: typeof Building2; step?: number }[] = [
-    { label: "Shifokor", value: `Dr. ${doctor.fullName} · ${getSpecialtyName(doctor.specialty)}`, Icon: Stethoscope },
+    { label: "Mutaxassis", value: `${providerName(doctor)} · ${getSpecialtyName(doctor.specialty)}`, Icon: Stethoscope },
     { label: "Muassasa", value: clinic.name, Icon: Building2 },
-    { label: "Qabul turi", value: appointmentTypeMeta[type].label, Icon: TypeIcon, step: 0 },
+    { label: "Qabul turi", value: getAppointmentTypeMeta(type, getDoctorCategory(doctor)).label, Icon: TypeIcon, step: 0 },
     { label: "Sana", value: formatLongDate(date), Icon: CalendarDays, step: 0 },
     { label: "Vaqt", value: time, Icon: Clock, step: 0 },
     { label: "Manzil", value: appointmentAddress(type, clinic), Icon: MapPin },
-    { label: "Konsultatsiya narxi", value: formatConsultPrice(doctor.price), Icon: Wallet },
+    { label: "Xizmat narxi", value: formatConsultPrice(doctor.price), Icon: Wallet },
   ]
   if (patient) {
     rows.push(

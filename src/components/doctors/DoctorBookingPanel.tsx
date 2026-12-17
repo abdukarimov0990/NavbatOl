@@ -1,12 +1,13 @@
 "use client"
 
+import { getDoctorCategory } from "@/data/doctors"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Building2, CalendarDays, House, Info, Video } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DateSelector } from "@/components/booking/DateSelector"
 import { TimeSlotSelector } from "@/components/booking/TimeSlotSelector"
-import { appointmentTypeMeta } from "@/data/appointments"
+import { getAppointmentTypeMeta } from "@/data/appointments"
 import { useNow } from "@/hooks/useToday"
 import { formatRelativeDay, getScheduleDays, getSlots, type ScheduleDay } from "@/lib/schedule"
 import { cn, formatConsultPrice } from "@/lib/utils"
@@ -47,7 +48,7 @@ export function DoctorBookingPanel({ doctor }: { doctor: Doctor }) {
       <div id="booking-panel" className="scroll-mt-24 rounded-3xl bg-white">
         <div className="flex items-center justify-between gap-3 border-b border-border px-6 py-5">
           <div>
-            <p className="text-xs text-muted-foreground">Konsultatsiya narxi</p>
+            <p className="text-xs text-muted-foreground">Xizmat narxi</p>
             <p className="text-xl font-bold">{formatConsultPrice(doctor.price)}</p>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-mint px-3 py-1 text-xs font-medium text-green-800">
@@ -86,9 +87,9 @@ export function DoctorBookingPanel({ doctor }: { doctor: Doctor }) {
                       <Icon className="size-4" aria-hidden />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-sm font-medium">{appointmentTypeMeta[t].label}</span>
+                      <span className="block text-sm font-medium">{getAppointmentTypeMeta(t, getDoctorCategory(doctor)).label}</span>
                       <span className="block truncate text-xs text-muted-foreground">
-                        {appointmentTypeMeta[t].description}
+                        {getAppointmentTypeMeta(t, getDoctorCategory(doctor)).description}
                       </span>
                     </span>
                   </button>

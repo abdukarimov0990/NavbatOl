@@ -64,7 +64,13 @@ export function DoctorsDirectory() {
   const waitingForDate = !!filters.date && !now
 
   const singleSpecialty = filters.specialty.length === 1 ? getSpecialty(filters.specialty[0]) : undefined
-  const title = singleSpecialty ? singleSpecialty.plural : "Shifokorlar"
+  const title = singleSpecialty
+    ? singleSpecialty.plural
+    : filters.category === "beauty"
+      ? "Ustalar: sartarosh, stilist, kosmetolog"
+      : filters.category === "medical"
+        ? "Shifokorlar"
+        : "Mutaxassislar"
 
   function clearAll() {
     setSearch("")
@@ -83,6 +89,12 @@ export function DoctorsDirectory() {
       key: `s-${s}`,
       label: getSpecialtyName(s),
       updates: { specialty: filters.specialty.filter((x) => x !== s).join(",") || null },
+    })
+  if (filters.category)
+    chips.push({
+      key: "category",
+      label: filters.category === "beauty" ? "Go‘zallik va parvarish" : "Tibbiyot",
+      updates: { category: null },
     })
   if (filters.city) chips.push({ key: "city", label: filters.city, updates: { city: null, district: null } })
   if (filters.district) chips.push({ key: "district", label: filters.district, updates: { district: null } })
@@ -118,13 +130,38 @@ export function DoctorsDirectory() {
   return (
     <div className="container-page pt-6 pb-16 lg:pt-10">
       <div className="flex flex-col gap-1.5">
-        <p className="text-sm text-muted-foreground">Shifokorlar katalogi</p>
+        <p className="text-sm text-muted-foreground">Mutaxassislar katalogi</p>
         <h1 className="text-[28px] font-bold sm:text-4xl">{title}</h1>
         <p className="max-w-2xl text-muted-foreground">
           {singleSpecialty
             ? `${singleSpecialty.description}. Qulay vaqtni tanlang va online navbat oling.`
-            : "Mutaxassislik, hudud va narx bo‘yicha saralang — bo‘sh vaqtlar real vaqtda ko‘rsatiladi (demo)."}
+            : "Shifokorlar, sartaroshlar, stilistlar va boshqa ustalar — mutaxassislik, hudud va narx bo‘yicha saralang (demo)."}
         </p>
+      </div>
+
+      <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Xizmat turi">
+        {[
+          { value: "", label: "Barchasi" },
+          { value: "medical", label: "Tibbiyot" },
+          { value: "beauty", label: "Go‘zallik va parvarish" },
+        ].map((tab) => {
+          const active = filters.category === tab.value
+          return (
+            <button
+              key={tab.value || "all"}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setParams({ category: tab.value || null, specialty: null })}
+              className={cn(
+                "inline-flex h-11 shrink-0 items-center rounded-full px-5 text-[15px] transition-colors",
+                active ? "bg-black font-medium text-white" : "bg-white text-neutral-600 hover:text-black",
+              )}
+            >
+              {tab.label}
+            </button>
+          )
+        })}
       </div>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
@@ -150,7 +187,7 @@ export function DoctorsDirectory() {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Shifokor, mutaxassislik yoki klinika"
+                placeholder="Mutaxassis, xizmat yoki muassasa"
                 aria-label="Shifokorlarni qidirish"
                 className="h-14 w-full rounded-full border border-transparent bg-white pr-12 pl-14 text-[17px] outline-none transition placeholder:text-neutral-400 focus:border-black/10 focus:ring-3 focus:ring-black/5 [&::-webkit-search-cancel-button]:hidden"
               />
@@ -224,7 +261,7 @@ export function DoctorsDirectory() {
                 "Qidirilmoqda…"
               ) : (
                 <>
-                  <span className="font-semibold text-foreground">{results.length}</span> ta shifokor topildi
+                  <span className="font-semibold text-foreground">{results.length}</span> ta mutaxassis topildi
                 </>
               )}
             </p>
@@ -260,7 +297,7 @@ export function DoctorsDirectory() {
               <EmptyState
                 icon={SearchX}
                 title="Hech narsa topilmadi"
-                description="Tanlangan filtrlar bo‘yicha shifokor topilmadi. Filtrlarni o‘zgartiring yoki tozalang."
+                description="Tanlangan filtrlar bo‘yicha mutaxassis topilmadi. Filtrlarni o‘zgartiring yoki tozalang."
                 action={<Button onClick={clearAll}>Filtrlarni tozalash</Button>}
               />
             ) : (

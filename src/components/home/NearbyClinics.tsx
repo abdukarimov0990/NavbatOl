@@ -1,9 +1,9 @@
 import { ClinicCard } from "@/components/clinics/ClinicCard"
-import { clinics } from "@/data/clinics"
+import { clinics, isBeautyInstitution } from "@/data/clinics"
 import { SectionHeading } from "./SectionHeading"
 
 // Demo "nearby": Tashkent institutions, private and state mixed
-const nearby = clinics.filter((c) => c.city === "Toshkent").slice(0, 6)
+const nearby = clinics.filter((c) => c.city === "Toshkent" && !isBeautyInstitution(c)).slice(0, 6)
 
 export function NearbyClinics() {
   return (

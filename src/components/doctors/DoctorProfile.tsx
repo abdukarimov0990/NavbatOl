@@ -8,9 +8,9 @@ import { DoctorBookingPanel } from "./DoctorBookingPanel"
 import { DoctorCard } from "./DoctorCard"
 import { ShareButton } from "./ShareButton"
 import { DetailCard, FixedBookingBar, RatingBreakdown, ReviewList } from "./DetailUI"
-import { appointmentTypeMeta } from "@/data/appointments"
+import { getAppointmentTypeMeta } from "@/data/appointments"
 import { getClinicById } from "@/data/clinics"
-import { doctors } from "@/data/doctors"
+import { doctors, providerName, getDoctorCategory } from "@/data/doctors"
 import { getDoctorReviews, getRatingBreakdown } from "@/data/reviews"
 import { getSpecialtyName } from "@/data/specialties"
 import { formatConsultPrice } from "@/lib/utils"
@@ -21,13 +21,13 @@ const typeIcons: Record<AppointmentType, typeof Building2> = { clinic: Building2
 export function DoctorProfile({ doctor }: { doctor: Doctor }) {
   const clinic = getClinicById(doctor.clinicId)
   const specialtyName = getSpecialtyName(doctor.specialty)
-  const reviews = getDoctorReviews(doctor.id, 4)
+  const reviews = getDoctorReviews(doctor.id, 4, getDoctorCategory(doctor))
   const breakdown = getRatingBreakdown(doctor.rating)
   const similar = [
     ...doctors.filter((d) => d.id !== doctor.id && d.specialty === doctor.specialty),
     ...doctors.filter((d) => d.id !== doctor.id && d.specialty !== doctor.specialty && d.clinicId === doctor.clinicId),
   ].slice(0, 6)
-  const shareTitle = `Dr. ${doctor.fullName} — Navbat ol`
+  const shareTitle = `${providerName(doctor)} — Navbat ol`
 
   return (
     <>
@@ -53,7 +53,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
             </li>
             <ChevronRight className="size-3.5 text-faint" aria-hidden />
             <li aria-current="page" className="truncate font-medium text-foreground">
-              Dr. {doctor.fullName}
+              {providerName(doctor)}
             </li>
           </ol>
         </nav>
@@ -66,7 +66,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                 <div className="relative aspect-[4/3.3] overflow-hidden rounded-3xl bg-secondary md:aspect-[4/4.6]">
                   <SafeImage
                     src={doctor.photo}
-                    alt={`Dr. ${doctor.fullName}`}
+                    alt={providerName(doctor)}
                     fill
                     priority
                     sizes="(min-width: 768px) 300px, 100vw"
@@ -76,7 +76,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                   <FavoriteButton
                     kind="doctor"
                     id={doctor.id}
-                    name={`Dr. ${doctor.fullName}`}
+                    name={providerName(doctor)}
                     variant="overlay"
                     className="absolute top-4 right-4"
                   />
@@ -84,7 +84,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
 
                 <div className="min-w-0">
                   <div className="mt-5 flex items-start justify-between gap-3 md:mt-1">
-                    <h1 className="text-[28px] leading-tight font-bold">Dr. {doctor.fullName}</h1>
+                    <h1 className="text-[28px] leading-tight font-bold">{providerName(doctor)}</h1>
                     <ShareButton title={shareTitle} className="hidden lg:inline-flex" />
                   </div>
                   <p className="mt-1 text-[17px] text-muted-foreground">{specialtyName}</p>
@@ -98,7 +98,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                   <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">{doctor.description}</p>
 
                   <ul className="mt-5 space-y-2.5 text-[15px]">
-                    <InfoRow icon={Banknote} label="Konsultatsiya">
+                    <InfoRow icon={Banknote} label="Narxi">
                       {formatConsultPrice(doctor.price)}
                     </InfoRow>
                     <InfoRow icon={Briefcase} label="Toifa">
@@ -117,7 +117,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
                           key={t}
                           className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm text-neutral-700"
                         >
-                          <Icon className="size-4" strokeWidth={1.75} aria-hidden /> {appointmentTypeMeta[t].short}
+                          <Icon className="size-4" strokeWidth={1.75} aria-hidden /> {getAppointmentTypeMeta(t, getDoctorCategory(doctor)).short}
                         </li>
                       )
                     })}

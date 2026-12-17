@@ -1,5 +1,6 @@
 "use client"
 
+import { providerName, getDoctorCategory } from "@/data/doctors"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
@@ -28,7 +29,7 @@ import { SafeImage } from "@/components/shared/SafeImage"
 import { MonthCalendar } from "./MonthCalendar"
 import { TimeSlotSelector } from "./TimeSlotSelector"
 import { BookingSummary, appointmentTypeIcon } from "./BookingSummary"
-import { appointmentTypeMeta } from "@/data/appointments"
+import { getAppointmentTypeMeta } from "@/data/appointments"
 import { getClinicById } from "@/data/clinics"
 import { getSpecialtyName } from "@/data/specialties"
 import { useAppointments } from "@/hooks/useAppointments"
@@ -224,7 +225,7 @@ export function BookingWizard({ doctor }: { doctor: Doctor }) {
             className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
           >
             <ChevronLeft className="size-4" aria-hidden />
-            {step > 0 ? "Orqaga" : "Shifokor profiliga qaytish"}
+            {step > 0 ? "Orqaga" : "Profilga qaytish"}
           </button>
           <div className="mt-3 flex items-end justify-between gap-6">
             <h1 className="text-[28px] font-bold">{STEPS[step]}</h1>
@@ -294,7 +295,7 @@ export function BookingWizard({ doctor }: { doctor: Doctor }) {
                                 )}
                               >
                                 <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden />
-                                {appointmentTypeMeta[t].short}
+                                {getAppointmentTypeMeta(t, getDoctorCategory(doctor)).short}
                               </button>
                             )
                           })}
@@ -435,7 +436,7 @@ export function BookingWizard({ doctor }: { doctor: Doctor }) {
                             id="note"
                             rows={3}
                             maxLength={300}
-                            placeholder="Shikoyatlaringiz yoki shifokor uchun qo‘shimcha ma’lumot"
+                            placeholder="Shikoyat, istak yoki qo‘shimcha ma’lumot"
                             {...form.register("note")}
                           />
                         </Field>
@@ -484,7 +485,7 @@ export function BookingWizard({ doctor }: { doctor: Doctor }) {
               <div className="rounded-3xl bg-white p-5">
                 <h2 className="text-[15px] font-semibold">Sizning tanlovingiz</h2>
                 <dl className="mt-3 space-y-2.5 text-sm">
-                  <SummaryRow label="Qabul turi" value={appointmentTypeMeta[type].short} />
+                  <SummaryRow label="Qabul turi" value={getAppointmentTypeMeta(type, getDoctorCategory(doctor)).short} />
                   <SummaryRow label="Sana" value={date ? formatRelativeDay(date.iso, now) : null} />
                   <SummaryRow label="Vaqt" value={timeValid ? time : null} />
                   <SummaryRow label="Bemor" value={patient ? `${patient.firstName} ${patient.lastName}` : null} />
@@ -586,7 +587,7 @@ export function DoctorMiniCard({ doctor, className, compact }: { doctor: Doctor;
           <div className={cn("relative overflow-hidden rounded-full bg-secondary", compact ? "size-14" : "size-16")}>
             <SafeImage
               src={doctor.photo}
-              alt={`Dr. ${doctor.fullName}`}
+              alt={providerName(doctor)}
               fill
               sizes="64px"
               className="object-cover"
@@ -597,7 +598,7 @@ export function DoctorMiniCard({ doctor, className, compact }: { doctor: Doctor;
         </div>
         <div className="min-w-0 flex-1">
           <Link href={`/doctors/${doctor.slug}`} className="block truncate text-[16px] font-semibold hover:underline">
-            Dr. {doctor.fullName}
+            {providerName(doctor)}
           </Link>
           <p className="truncate text-sm text-muted-foreground">{getSpecialtyName(doctor.specialty)}</p>
           {compact && clinic && (

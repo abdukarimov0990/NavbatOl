@@ -21,7 +21,7 @@ export default function AboutPage() {
     <InfoShell plain
       eyebrow="Platforma haqida"
       title="Navbat uchun navbatda turmang"
-      lead="NavbatOl — O‘zbekistondagi shifokorlar va tibbiyot muassasalariga online navbat olishni soddalashtiruvchi platforma."
+      lead="NavbatOl — O‘zbekistondagi shifokorlar, klinikalar, sartaroshxonalar va go‘zallik salonlariga online navbat olishni soddalashtiruvchi platforma."
     >
       <DemoNote />
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -42,7 +42,7 @@ export default function AboutPage() {
           uchun esa — registratura yukini kamaytirish va qabul jadvalini oldindan rejalashtirish.
         </p>
         <Link href="/doctors" className={`${buttonVariants({ size: "lg" })} mt-6`}>
-          Shifokor topish
+          Mutaxassis topish
         </Link>
       </div>
     </InfoShell>

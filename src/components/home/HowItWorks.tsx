@@ -2,7 +2,7 @@ import { CalendarClock, CircleCheck, Search } from "lucide-react"
 import { SectionHeading } from "./SectionHeading"
 
 const steps = [
-  { Icon: Search, title: "Muassasa yoki shifokorni toping", text: "Mutaxassislik, ism yoki hudud bo‘yicha qidiring." },
+  { Icon: Search, title: "Mutaxassis yoki muassasani toping", text: "Mutaxassislik, ism yoki hudud bo‘yicha qidiring." },
   { Icon: CalendarClock, title: "Qulay vaqtni tanlang", text: "Bo‘sh kun va soatlar darhol ko‘rinadi." },
   { Icon: CircleCheck, title: "Navbatingizni tasdiqlang", text: "Ma’lumotlarni kiriting — navbat band qilinadi." },
 ]

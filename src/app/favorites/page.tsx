@@ -11,7 +11,7 @@ export default function FavoritesPage() {
   return (
     <div className="container-page pt-5 pb-10 sm:pt-8 lg:pt-10">
       <h1 className="text-[26px] font-bold sm:text-3xl">Sevimlilar</h1>
-      <p className="mt-1 text-[15px] text-muted-foreground">Saqlangan shifokorlar va tibbiyot muassasalari.</p>
+      <p className="mt-1 text-[15px] text-muted-foreground">Saqlangan mutaxassislar va muassasalar.</p>
       <FavoritesView />
     </div>
   )

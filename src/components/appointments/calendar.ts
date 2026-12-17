@@ -1,6 +1,6 @@
-import { appointmentTypeMeta } from "@/data/appointments"
+import { getAppointmentTypeMeta } from "@/data/appointments"
 import { getClinicById } from "@/data/clinics"
-import { getDoctorById } from "@/data/doctors"
+import { getDoctorById, providerName, getDoctorCategory } from "@/data/doctors"
 import { appointmentDateTime } from "@/lib/schedule"
 import type { Appointment } from "@/types"
 
@@ -16,7 +16,7 @@ export function downloadIcs(appointment: Appointment) {
   const start = appointmentDateTime(appointment)
   const end = new Date(start.getTime() + 30 * 60_000)
   const location =
-    appointment.type === "clinic" && clinic ? `${clinic.name}, ${clinic.city}, ${clinic.address}` : appointmentTypeMeta[appointment.type].label
+    appointment.type === "clinic" && clinic ? `${clinic.name}, ${clinic.city}, ${clinic.address}` : getAppointmentTypeMeta(appointment.type, getDoctorCategory(doctor)).label
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -26,7 +26,7 @@ export function downloadIcs(appointment: Appointment) {
     `DTSTAMP:${icsDate(new Date())}`,
     `DTSTART:${icsDate(start)}`,
     `DTEND:${icsDate(end)}`,
-    `SUMMARY:${escape(`Qabul: Dr. ${doctor?.fullName ?? ""}`)}`,
+    `SUMMARY:${escape(`Qabul: ${doctor ? providerName(doctor) : ""}`)}`,
     `LOCATION:${escape(location)}`,
     `DESCRIPTION:${escape(`Bron raqami: ${appointment.id} (NavbatOl demo)`)}`,
     "END:VEVENT",

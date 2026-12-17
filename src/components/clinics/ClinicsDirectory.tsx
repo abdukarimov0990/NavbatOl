@@ -25,17 +25,22 @@ import type { Clinic } from "@/types"
 const PAGE_SIZE = 9
 
 const quickTabs = [
-  { key: "all", label: "Barchasi", patch: { type: null, ownership: null } },
-  { key: "private", label: "Xususiy", patch: { type: null, ownership: "private" } },
-  { key: "state", label: "Davlat", patch: { type: null, ownership: "state" } },
-  { key: "laboratory", label: "Laboratoriyalar", patch: { type: "laboratory", ownership: null } },
-  { key: "diagnostic-center", label: "Diagnostika", patch: { type: "diagnostic-center", ownership: null } },
+  { key: "all", label: "Barchasi", patch: { category: null, type: null, ownership: null } },
+  { key: "medical", label: "Tibbiyot", patch: { category: "medical", type: null, ownership: null } },
+  { key: "beauty", label: "Go‘zallik", patch: { category: "beauty", type: null, ownership: null } },
+  { key: "state", label: "Davlat", patch: { category: null, type: null, ownership: "state" } },
+  { key: "barbershop", label: "Sartaroshxonalar", patch: { category: null, type: "barbershop", ownership: null } },
+  { key: "beauty-salon", label: "Go‘zallik salonlari", patch: { category: null, type: "beauty-salon", ownership: null } },
+  { key: "spa-center", label: "SPA", patch: { category: null, type: "spa-center", ownership: null } },
+  { key: "private", label: "Xususiy klinikalar", patch: { category: null, type: "private-clinic", ownership: null } },
+  { key: "laboratory", label: "Laboratoriyalar", patch: { category: null, type: "laboratory", ownership: null } },
+  { key: "diagnostic-center", label: "Diagnostika", patch: { category: null, type: "diagnostic-center", ownership: null } },
 ] as const
 
 const sortItems = [
   { value: "recommended", label: "Tavsiya etilgan" },
   { value: "rating", label: "Reyting bo‘yicha" },
-  { value: "doctors", label: "Shifokorlar soni" },
+  { value: "doctors", label: "Mutaxassislar soni" },
 ]
 
 const typeTitles: Record<string, string> = {
@@ -45,6 +50,9 @@ const typeTitles: Record<string, string> = {
   "family-clinic": "Oilaviy shifokorlik punktlari",
   laboratory: "Laboratoriyalar",
   "diagnostic-center": "Diagnostika markazlari",
+  barbershop: "Sartaroshxonalar",
+  "beauty-salon": "Go‘zallik salonlari",
+  "spa-center": "SPA va massaj markazlari",
 }
 
 export function ClinicsDirectory() {
@@ -89,16 +97,26 @@ export function ClinicsDirectory() {
         ? typeTitles[filters.type]
         : filters.ownership === "private"
           ? "Xususiy tibbiyot muassasalari"
-          : "Klinikalar va tibbiyot muassasalari"
+          : filters.category === "beauty"
+            ? "Sartaroshxona va go‘zallik salonlari"
+            : filters.category === "medical"
+              ? "Klinikalar va tibbiyot muassasalari"
+              : "Barcha muassasalar"
 
   const activeTab =
     quickTabs.find((t) => {
-      const p = t.patch as { type: string | null; ownership: string | null }
-      return (p.type ?? "") === filters.type && (p.ownership ?? "") === filters.ownership
+      const p = t.patch as { category: string | null; type: string | null; ownership: string | null }
+      return (
+        (p.category ?? "") === filters.category &&
+        (p.type ?? "") === filters.type &&
+        (p.ownership ?? "") === filters.ownership
+      )
     })?.key ?? null
 
   const chips: { label: string; patch: Partial<Record<string, string | null>> }[] = []
   if (filters.q) chips.push({ label: `“${filters.q}”`, patch: { q: null } })
+  if (filters.category)
+    chips.push({ label: filters.category === "beauty" ? "Go‘zallik" : "Tibbiyot", patch: { category: null } })
   if (filters.type) chips.push({ label: getInstitutionTypeLabel(filters.type), patch: { type: null } })
   if (filters.ownership)
     chips.push({ label: filters.ownership === "state" ? "Davlat" : "Xususiy", patch: { ownership: null } })
@@ -131,7 +149,9 @@ export function ClinicsDirectory() {
         <p className="text-muted-foreground">
           {filters.ownership === "state"
             ? "Davlat poliklinikalari, shifoxonalar, oilaviy shifokorlik punktlari va diagnostika markazlari."
-            : "Xususiy klinikalar, davlat poliklinikalari, laboratoriyalar va diagnostika markazlari."}
+            : filters.category === "beauty" || filters.type === "barbershop" || filters.type === "beauty-salon" || filters.type === "spa-center"
+              ? "Sartaroshxonalar, go‘zallik salonlari va SPA markazlari."
+              : "Klinikalar, poliklinikalar, laboratoriyalar, sartaroshxonalar va go‘zallik salonlari."}
         </p>
       </div>
 

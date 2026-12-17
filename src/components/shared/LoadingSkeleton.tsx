@@ -73,3 +73,24 @@ export function PageSkeleton() {
     </div>
   )
 }
+
+/** App-style detail screen placeholder: top bar, large photo, title lines, a section card. */
+export function DetailSkeleton() {
+  return (
+    <div className="container-page max-w-5xl py-4 lg:py-10" aria-busy="true">
+      <span className="sr-only">Yuklanmoqda…</span>
+      <div className="rounded-3xl bg-white p-4 sm:p-5">
+        <Skeleton className="aspect-[4/3] w-full rounded-3xl lg:aspect-[21/9]" />
+        <Skeleton className="mt-5 h-8 w-2/3" />
+        <Skeleton className="mt-3 h-4 w-1/3" />
+        <Skeleton className="mt-4 h-6 w-40 rounded-lg" />
+        <Skeleton className="mt-6 h-14 w-full rounded-full" />
+      </div>
+      <div className="mt-3 space-y-3 rounded-3xl bg-white p-5">
+        <Skeleton className="h-6 w-40" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-5/6" />
+      </div>
+    </div>
+  )
+}

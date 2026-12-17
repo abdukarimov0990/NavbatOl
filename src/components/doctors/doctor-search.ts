@@ -1,9 +1,9 @@
 import { doctors } from "@/data/doctors"
 import { getClinicById } from "@/data/clinics"
-import { getSpecialtyName } from "@/data/specialties"
+import { getSpecialtyCategory, getSpecialtyName } from "@/data/specialties"
 import { getSlots, hasAvailabilityToday, isoToOffset } from "@/lib/schedule"
 import { matches } from "@/lib/utils"
-import type { Doctor, InstitutionType, SpecialtyId } from "@/types"
+import type { Doctor, InstitutionType, ServiceCategory, SpecialtyId } from "@/types"
 
 export const PRICE_MAX = 300_000
 export const PAGE_SIZE = 9
@@ -20,6 +20,7 @@ export const sortOptions: { value: SortKey; label: string }[] = [
 
 export interface DoctorFiltersState {
   q: string
+  category: ServiceCategory | ""
   specialty: SpecialtyId[]
   city: string
   district: string
@@ -45,8 +46,10 @@ const num = (v: string | null, fallback: number) => {
 export function parseFilters(params: URLSearchParams): DoctorFiltersState {
   const sort = params.get("sort") as SortKey | null
   const ownership = params.get("ownership")
+  const category = params.get("category")
   return {
     q: params.get("q") ?? "",
+    category: category === "medical" || category === "beauty" ? category : "",
     specialty: (params.get("specialty") ?? "").split(",").filter(Boolean) as SpecialtyId[],
     city: params.get("city") ?? "",
     district: params.get("district") ?? "",
@@ -68,6 +71,7 @@ export function parseFilters(params: URLSearchParams): DoctorFiltersState {
 /** Number of active "narrowing" filters (excludes q, sort, view, page). */
 export function countActiveFilters(f: DoctorFiltersState) {
   let n = f.specialty.length
+  if (f.category) n++
   if (f.city) n++
   if (f.district) n++
   if (f.type) n++
@@ -88,6 +92,7 @@ export function filterDoctors(f: DoctorFiltersState, now: Date | null): Doctor[]
     const clinic = getClinicById(d.clinicId)
     if (f.q && !matches([d.fullName, getSpecialtyName(d.specialty), clinic?.name ?? "", d.district, d.city], f.q))
       return false
+    if (f.category && getSpecialtyCategory(d.specialty) !== f.category) return false
     if (f.specialty.length && !f.specialty.includes(d.specialty)) return false
     if (f.city && d.city !== f.city) return false
     if (f.district && d.district !== f.district) return false

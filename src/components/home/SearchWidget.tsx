@@ -8,7 +8,7 @@ import { ArrowRight, Building2, CalendarDays, Landmark, MapPin, Search, UserRoun
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SpecialtyIcon } from "@/components/shared/SpecialtyIcon"
 import { specialties, getSpecialtyName } from "@/data/specialties"
-import { doctors } from "@/data/doctors"
+import { doctors, providerName } from "@/data/doctors"
 import { clinics, institutionTypes } from "@/data/clinics"
 import { placeOptions } from "@/data/locations"
 import { useNow } from "@/hooks/useToday"
@@ -75,7 +75,7 @@ export function SearchWidget() {
         label: "Mutaxassislar",
         items: docs.map((d) => ({
           key: `doctor:${d.slug}`,
-          label: `Dr. ${d.fullName}`,
+          label: providerName(d),
           sublabel: `${getSpecialtyName(d.specialty)} · ${d.city}, ${d.district}`,
           icon: iconBox(<UserRound className="size-4" />),
         })),
@@ -102,8 +102,8 @@ export function SearchWidget() {
       const d = doctors.find((x) => x.slug === value)
       if (!d) return
       router.push(`/doctors/${d.slug}`)
-      setQuerySel({ kind, slug: value, label: `Dr. ${d.fullName}` })
-      setQuery(`Dr. ${d.fullName}`)
+      setQuerySel({ kind, slug: value, label: providerName(d) })
+      setQuery(providerName(d))
     } else if (kind === "clinic") {
       const c = clinics.find((x) => x.slug === value)
       if (!c) return

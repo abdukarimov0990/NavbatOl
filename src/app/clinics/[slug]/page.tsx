@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { SpecialtyIcon } from "@/components/shared/SpecialtyIcon"
 import { notFound } from "next/navigation"
-import { Check, ChevronRight, Clock, Map as MapIcon, Phone, Stethoscope } from "lucide-react"
+import { Check, ChevronRight, Clock, Map as MapIcon, Phone } from "lucide-react"
 import { InstitutionBadge, StateBadge } from "@/components/shared/Badges"
 import { FavoriteButton } from "@/components/shared/FavoriteButton"
 import { RatingPill } from "@/components/shared/Rating"
@@ -12,7 +13,7 @@ import { ShareButton } from "@/components/doctors/ShareButton"
 import { DetailCard, FixedBookingBar, RatingBreakdown, ReviewList } from "@/components/doctors/DetailUI"
 import { ClinicMap } from "@/components/clinics/ClinicMap"
 import { ClinicBookingPanel, ClinicContactCard, DirectionsLink } from "@/components/clinics/ClinicProfile"
-import { clinics, getClinicBySlug, getInstitutionTypeLabel } from "@/data/clinics"
+import { clinics, getClinicBySlug, getInstitutionTypeLabel, isBeautyInstitution, getInstitutionCategory } from "@/data/clinics"
 import { getDoctorsByClinic } from "@/data/doctors"
 import { getClinicReviews, getRatingBreakdown } from "@/data/reviews"
 import { getSpecialtyName } from "@/data/specialties"
@@ -39,7 +40,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
   if (!clinic) notFound()
 
   const doctors = getDoctorsByClinic(clinic.id)
-  const reviews = getClinicReviews(clinic.id)
+  const reviews = getClinicReviews(clinic.id, 4, getInstitutionCategory(clinic.type))
   const breakdown = getRatingBreakdown(clinic.rating)
   const gallery = clinic.gallery.length ? clinic.gallery : [clinic.image]
   const isState = clinic.ownership === "state"
@@ -125,7 +126,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <RatingPill value={clinic.rating} size="md" />
                 <span className="text-[17px] text-muted-foreground">({clinic.reviewCount})</span>
-                <span className="text-[15px] text-muted-foreground">{clinic.doctorCount} nafar shifokor</span>
+                <span className="text-[15px] text-muted-foreground">{clinic.doctorCount} nafar {isBeautyInstitution(clinic) ? "usta" : "shifokor"}</span>
               </div>
               <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">{clinic.description}</p>
 
@@ -190,7 +191,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
                       href={`/doctors?specialty=${s}`}
                       className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm text-neutral-700 hover:border-black"
                     >
-                      <Stethoscope className="size-4" strokeWidth={1.75} aria-hidden />
+                      <SpecialtyIcon id={s} className="size-4" />
                       {getSpecialtyName(s)}
                     </Link>
                   </li>

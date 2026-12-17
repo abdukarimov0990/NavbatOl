@@ -89,7 +89,7 @@ export function AppointmentsView() {
           action={
             <>
               <Link href="/doctors" className={buttonVariants()}>
-                <Search aria-hidden /> Shifokor topish
+                <Search aria-hidden /> Mutaxassis topish
               </Link>
               <Link href="/clinics" className={buttonVariants({ variant: "outline" })}>
                 Klinikalarni ko‘rish
@@ -116,7 +116,7 @@ export function AppointmentsView() {
                 description={EMPTY[tab].description}
                 action={
                   <Link href="/doctors" className={buttonVariants()}>
-                    Shifokor topish
+                    Mutaxassis topish
                   </Link>
                 }
               />

@@ -9,6 +9,7 @@ import {
   Heart,
   Info,
   Landmark,
+  Scissors,
   LifeBuoy,
   LogOut,
   Mail,
@@ -35,7 +36,8 @@ const groups = [
   {
     title: "Muassasalar",
     items: [
-      { href: "/clinics", label: "Klinikalar", Icon: Building2 },
+      { href: "/clinics?category=medical", label: "Klinikalar", Icon: Building2 },
+      { href: "/clinics?category=beauty", label: "Sartaroshxona va salonlar", Icon: Scissors },
       { href: "/clinics?ownership=state", label: "Davlat muassasalari", Icon: Landmark },
     ],
   },

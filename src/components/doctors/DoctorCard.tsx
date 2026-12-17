@@ -1,3 +1,4 @@
+import { providerName } from "@/data/doctors"
 import Link from "next/link"
 import { MapPin, Video } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
@@ -40,7 +41,7 @@ export function DoctorCard({ doctor, layout = "grid", className }: DoctorCardPro
             <div className={cn("relative size-20 overflow-hidden rounded-full bg-secondary", isList && "md:size-24")}>
               <SafeImage
                 src={doctor.photo}
-                alt={`Dr. ${doctor.fullName}`}
+                alt={providerName(doctor)}
                 fill
                 sizes="96px"
                 className="object-cover"
@@ -49,7 +50,7 @@ export function DoctorCard({ doctor, layout = "grid", className }: DoctorCardPro
             </div>
             <RatingPill value={doctor.rating} className="absolute bottom-0 left-1/2 -translate-x-1/2 ring-2 ring-white" />
           </div>
-          <FavoriteButton kind="doctor" id={doctor.id} name={`Dr. ${doctor.fullName}`} className={cn(isList && "md:hidden")} />
+          <FavoriteButton kind="doctor" id={doctor.id} name={providerName(doctor)} className={cn(isList && "md:hidden")} />
         </div>
 
         <div className={cn("mt-2 min-w-0", isList && "md:mt-0 md:flex-1")}>
@@ -58,7 +59,7 @@ export function DoctorCard({ doctor, layout = "grid", className }: DoctorCardPro
               href={href}
               className="outline-none after:absolute after:inset-0 after:rounded-3xl focus-visible:after:ring-3 focus-visible:after:ring-ring/25"
             >
-              Dr. {doctor.fullName}
+              {providerName(doctor)}
             </Link>
           </h3>
           <p className="truncate text-[15px] text-muted-foreground">
@@ -93,7 +94,7 @@ export function DoctorCard({ doctor, layout = "grid", className }: DoctorCardPro
         >
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="text-xs text-muted-foreground">Konsultatsiya</p>
+              <p className="text-xs text-muted-foreground">Narxi</p>
               <p className="text-[15px] font-semibold">{formatConsultPrice(doctor.price)}</p>
             </div>
             <div className="text-right">
@@ -106,7 +107,7 @@ export function DoctorCard({ doctor, layout = "grid", className }: DoctorCardPro
               Navbat olish
             </Link>
             {isList && (
-              <FavoriteButton kind="doctor" id={doctor.id} name={`Dr. ${doctor.fullName}`} className="hidden size-11 md:inline-flex" />
+              <FavoriteButton kind="doctor" id={doctor.id} name={providerName(doctor)} className="hidden size-11 md:inline-flex" />
             )}
           </div>
         </div>

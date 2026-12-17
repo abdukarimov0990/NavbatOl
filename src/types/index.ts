@@ -7,6 +7,12 @@ export type InstitutionType =
   | "family-clinic"
   | "laboratory"
   | "diagnostic-center"
+  | "barbershop"
+  | "beauty-salon"
+  | "spa-center"
+
+/** Top-level service area: healthcare or beauty & wellness */
+export type ServiceCategory = "medical" | "beauty"
 
 export type Ownership = "private" | "state"
 
@@ -23,9 +29,16 @@ export type SpecialtyId =
   | "urolog"
   | "endokrinolog"
   | "laboratoriya"
+  | "sartarosh"
+  | "stilist"
+  | "kosmetolog"
+  | "manikyur"
+  | "massaj"
+  | "vizajist"
 
 export interface Specialty {
   id: SpecialtyId
+  category: ServiceCategory
   name: string
   /** Plural/descriptive label used in headings, e.g. "Kardiologlar" */
   plural: string

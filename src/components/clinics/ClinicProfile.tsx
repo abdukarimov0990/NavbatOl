@@ -1,5 +1,6 @@
 "use client"
 
+import { providerName } from "@/data/doctors"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
@@ -72,7 +73,7 @@ export function ClinicBookingPanel({ clinic, doctors }: { clinic: Clinic; doctor
                   <SafeImage src={d.photo} alt="" fill sizes="44px" className="object-cover" fallbackName={d.fullName} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold">Dr. {d.fullName}</span>
+                  <span className="block truncate text-sm font-semibold">{providerName(d)}</span>
                   <span className="block truncate text-xs text-muted-foreground">
                     {getSpecialtyName(d.specialty)} · {formatConsultPrice(d.price)}
                   </span>
@@ -107,7 +108,7 @@ export function ClinicBookingPanel({ clinic, doctors }: { clinic: Clinic; doctor
             <p className="text-sm text-muted-foreground">
               {time && activeDay ? (
                 <>
-                  Tanlandi: <span className="font-medium text-foreground">Dr. {doctor.fullName}</span>,{" "}
+                  Tanlandi: <span className="font-medium text-foreground">{providerName(doctor)}</span>,{" "}
                   <span className="font-medium text-foreground">{time}</span>
                 </>
               ) : (

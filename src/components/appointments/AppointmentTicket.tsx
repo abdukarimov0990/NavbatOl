@@ -2,9 +2,9 @@ import { Info } from "lucide-react"
 import { Wordmark } from "@/components/layout/Logo"
 import { StatusBadge } from "@/components/shared/Badges"
 import { appointmentAddress } from "@/components/booking/BookingSummary"
-import { appointmentTypeMeta } from "@/data/appointments"
+import { getAppointmentTypeMeta } from "@/data/appointments"
 import { getClinicById } from "@/data/clinics"
-import { getDoctorById } from "@/data/doctors"
+import { getDoctorById, providerName, getDoctorCategory } from "@/data/doctors"
 import { getSpecialtyName } from "@/data/specialties"
 import { formatLongDate } from "@/lib/schedule"
 import { cn, formatConsultPrice, formatPhone } from "@/lib/utils"
@@ -23,13 +23,13 @@ export function AppointmentTicket({
   const doctor = getDoctorById(appointment.doctorId)
   const clinic = getClinicById(appointment.clinicId)
   const rows: [string, string][] = [
-    ["Shifokor", doctor ? `Dr. ${doctor.fullName} · ${getSpecialtyName(doctor.specialty)}` : "—"],
+    ["Mutaxassis", doctor ? `${providerName(doctor)} · ${getSpecialtyName(doctor.specialty)}` : "—"],
     ["Muassasa", clinic?.name ?? "—"],
-    ["Qabul turi", appointmentTypeMeta[appointment.type].label],
+    ["Qabul turi", getAppointmentTypeMeta(appointment.type, getDoctorCategory(doctor)).label],
     ["Manzil", clinic ? appointmentAddress(appointment.type, clinic) : "—"],
     ["Bemor", `${appointment.patient.firstName} ${appointment.patient.lastName}`],
     ["Telefon raqami", formatPhone(appointment.patient.phone)],
-    ["Konsultatsiya narxi", formatConsultPrice(appointment.price)],
+    ["Xizmat narxi", formatConsultPrice(appointment.price)],
   ]
   if (appointment.patient.note) rows.push(["Izoh", appointment.patient.note])
 

@@ -38,7 +38,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo inverted />
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              O‘zbekiston bo‘ylab shifokorlar va tibbiyot muassasalariga online navbat olish platformasi.
+              O‘zbekiston bo‘ylab shifokorlar, klinikalar, sartaroshxonalar va go‘zallik salonlariga online navbat olish platformasi.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm">
               <li className="flex items-center gap-2.5">

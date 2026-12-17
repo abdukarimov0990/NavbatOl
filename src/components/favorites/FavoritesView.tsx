@@ -76,7 +76,7 @@ export function FavoritesView() {
               <AlertDialogHeader>
                 <AlertDialogTitle className="text-lg font-semibold">Ro‘yxatni tozalaysizmi?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Barcha saqlangan {tab === "doctors" ? "shifokorlar" : "klinikalar"} sevimlilardan olib tashlanadi.
+                  Barcha saqlangan {tab === "doctors" ? "mutaxassislar" : "muassasalar"} sevimlilardan olib tashlanadi.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -94,8 +94,8 @@ export function FavoritesView() {
             <EmptyState
               className="rounded-3xl border-0 bg-white"
               icon={HeartOff}
-              title="Saqlangan shifokorlar yo‘q"
-              description="Shifokor kartasidagi yurakcha belgisini bosib, uni shu yerga saqlang."
+              title="Saqlangan mutaxassislar yo‘q"
+              description="Mutaxassis kartasidagi yurakcha belgisini bosib, uni shu yerga saqlang."
               action={
                 <Link href="/doctors" className={buttonVariants()}>
                   Shifokorlarni ko‘rish
@@ -115,7 +115,7 @@ export function FavoritesView() {
           <EmptyState
             className="rounded-3xl border-0 bg-white"
             icon={HeartOff}
-            title="Saqlangan klinikalar yo‘q"
+            title="Saqlangan muassasalar yo‘q"
             description="Klinika kartasidagi yurakcha belgisini bosib, uni shu yerga saqlang."
             action={
               <Link href="/clinics" className={buttonVariants()}>

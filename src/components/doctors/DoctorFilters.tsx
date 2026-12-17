@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch"
 import { SpecialtyIcon } from "@/components/shared/SpecialtyIcon"
 import { institutionTypes } from "@/data/clinics"
 import { cities, getDistricts } from "@/data/locations"
-import { specialties } from "@/data/specialties"
+import { serviceCategories, specialties } from "@/data/specialties"
 import { cn, formatPrice } from "@/lib/utils"
 import { PRICE_MAX, type DoctorFiltersState } from "./doctor-search"
 
@@ -33,8 +33,16 @@ export function DoctorFilters({ filters, onChange, className }: DoctorFiltersPro
   return (
     <div className={cn("space-y-1", className)}>
       <FilterGroup title="Mutaxassislik">
-        <ul className="grid gap-0.5">
-          {specialties.map((s) => {
+        <div className="space-y-3">
+          {serviceCategories
+            .filter((cat) => !filters.category || filters.category === cat.id)
+            .map((cat) => (
+            <div key={cat.id}>
+              {!filters.category && (
+                <p className="mb-1 px-2 text-xs font-medium tracking-wide text-faint uppercase">{cat.label}</p>
+              )}
+              <ul className="grid gap-0.5">
+                {specialties.filter((s) => s.category === cat.id).map((s) => {
             const checked = filters.specialty.includes(s.id)
             const id = `spec-${s.id}`
             return (
@@ -54,6 +62,9 @@ export function DoctorFilters({ filters, onChange, className }: DoctorFiltersPro
             )
           })}
         </ul>
+            </div>
+          ))}
+        </div>
       </FilterGroup>
 
       <FilterGroup title="Hudud">

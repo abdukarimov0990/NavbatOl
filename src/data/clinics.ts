@@ -1,4 +1,4 @@
-import type { Clinic, InstitutionType } from "@/types"
+import type { Clinic, InstitutionType, ServiceCategory } from "@/types"
 
 const img = (name: string) => `/images/photos/${name}.jpg`
 
@@ -370,6 +370,132 @@ export const clinics: Clinic[] = [
       "Shahar aholisiga birlamchi va ixtisoslashgan ambulator yordam ko‘rsatuvchi davlat poliklinikasi.",
     mapPosition: { x: 90, y: 22 },
   },
+  {
+    id: "c15",
+    slug: "ustoz-barbershop",
+    name: "Ustoz Barbershop",
+    type: "barbershop",
+    ownership: "private",
+    image: img("barbershop-1"),
+    gallery: [img("barbershop-1"), img("barber-fade"), img("barber-tools")],
+    rating: 4.9,
+    reviewCount: 318,
+    region: "Toshkent shahri",
+    city: "Toshkent",
+    district: "Chilonzor",
+    address: "Muqimiy ko‘chasi, 44-uy",
+    landmark: "Novza metro bekati yonida",
+    phone: "+998712001015",
+    workingHours: "10:00 – 22:00",
+    workingDays: ALL_WEEK,
+    doctorCount: 6,
+    specialties: ["sartarosh"],
+    services: ["Erkaklar soch turmagi", "Fade", "Soqol dizayni", "Ustara bilan soqol olish", "Bolalar soch turmagi"],
+    facilities: ["Har kuni ishlaydi", "Choy va qahva", "Wi‑Fi", "Karta orqali to‘lov"],
+    description:
+      "Ustoz Barbershop — zamonaviy erkaklar soch turmaklari va soqol parvarishi. Navbatni oldindan olsangiz, kutmasdan xizmat olasiz.",
+    mapPosition: { x: 22, y: 64 },
+    featured: true,
+  },
+  {
+    id: "c16",
+    slug: "samarqand-barber-house",
+    name: "Samarqand Barber House",
+    type: "barbershop",
+    ownership: "private",
+    image: img("barbershop-2"),
+    gallery: [img("barbershop-2"), img("barber-shave")],
+    rating: 4.8,
+    reviewCount: 142,
+    region: "Samarqand viloyati",
+    city: "Samarqand",
+    district: "Samarqand shahri",
+    address: "Mirzo Ulug‘bek ko‘chasi, 15-uy",
+    phone: "+998662001016",
+    workingHours: "09:00 – 21:00",
+    workingDays: ALL_WEEK,
+    doctorCount: 4,
+    specialties: ["sartarosh"],
+    services: ["Erkaklar soch turmagi", "Soqol dizayni", "Sochni bo‘yash", "Yuz parvarishi"],
+    facilities: ["Kutish zali", "Bepul avtoturargoh"],
+    description: "Klassik va zamonaviy uslubdagi sartaroshxona. Tajribali ustalar, toza asboblar va qulay muhit.",
+    mapPosition: { x: 14, y: 38 },
+  },
+  {
+    id: "c17",
+    slug: "lola-gozallik-saloni",
+    name: "Lola go‘zallik saloni",
+    type: "beauty-salon",
+    ownership: "private",
+    image: img("salon-1"),
+    gallery: [img("salon-1"), img("hair"), img("nails-1"), img("makeup")],
+    rating: 4.9,
+    reviewCount: 264,
+    region: "Toshkent shahri",
+    city: "Toshkent",
+    district: "Mirzo Ulug‘bek",
+    address: "Mustaqillik shoh ko‘chasi, 88-uy",
+    phone: "+998712001017",
+    workingHours: "09:00 – 21:00",
+    workingDays: WEEKDAYS_SAT,
+    doctorCount: 11,
+    specialties: ["stilist", "manikyur", "vizajist", "kosmetolog"],
+    services: ["Ayollar soch turmagi", "Sochni bo‘yash", "Manikyur", "Pedikyur", "Kechki pardoz", "Kelinlar obrazi"],
+    facilities: ["Premium kosmetika", "Steril asboblar", "Kutish zali", "Karta orqali to‘lov"],
+    description:
+      "Lola — soch, tirnoq va pardoz xizmatlari bir joyda. Har bir mijoz uchun individual yondashuv va sifatli materiallar.",
+    mapPosition: { x: 76, y: 44 },
+    featured: true,
+  },
+  {
+    id: "c18",
+    slug: "nafis-beauty-studio",
+    name: "Nafis Beauty Studio",
+    type: "beauty-salon",
+    ownership: "private",
+    image: img("salon-2"),
+    gallery: [img("salon-2"), img("cosmetology"), img("nails-2")],
+    rating: 4.7,
+    reviewCount: 156,
+    region: "Toshkent shahri",
+    city: "Toshkent",
+    district: "Yakkasaroy",
+    address: "Bobur ko‘chasi, 27-uy",
+    phone: "+998712001018",
+    workingHours: "10:00 – 20:00",
+    workingDays: WEEKDAYS_SAT,
+    doctorCount: 7,
+    specialties: ["kosmetolog", "manikyur", "stilist"],
+    services: ["Yuzni tozalash", "Pilling", "Manikyur", "Gel lak", "Soch turmagi"],
+    facilities: ["Alohida kabinetlar", "Steril asboblar", "Wi‑Fi"],
+    description: "Kosmetologiya va tirnoq parvarishiga ixtisoslashgan studiya. Yuz terisi uchun professional parvarish dasturlari.",
+    mapPosition: { x: 42, y: 52 },
+  },
+  {
+    id: "c19",
+    slug: "oasis-spa",
+    name: "Oasis SPA va massaj markazi",
+    type: "spa-center",
+    ownership: "private",
+    image: img("spa"),
+    gallery: [img("spa"), img("massage")],
+    rating: 4.8,
+    reviewCount: 203,
+    region: "Toshkent shahri",
+    city: "Toshkent",
+    district: "Yunusobod",
+    address: "Bog‘ishamol ko‘chasi, 120-uy",
+    phone: "+998712001019",
+    workingHours: "10:00 – 22:00",
+    workingDays: ALL_WEEK,
+    doctorCount: 8,
+    specialties: ["massaj", "kosmetolog"],
+    services: ["Klassik massaj", "Relaks massaj", "Sport massaji", "Hammom", "SPA dasturlari"],
+    facilities: ["Hammom", "Dush xonalari", "Choy zali", "Bepul avtoturargoh"],
+    description: "Oasis — dam olish va tiklanish uchun SPA markazi. Massaj, hammom va yuz parvarishi dasturlari.",
+    mapPosition: { x: 54, y: 30 },
+    featured: true,
+  },
 ]
 
 export const institutionTypes: { value: InstitutionType; label: string; short: string }[] = [
@@ -379,7 +505,21 @@ export const institutionTypes: { value: InstitutionType; label: string; short: s
   { value: "family-clinic", label: "Oilaviy shifokorlik punkti", short: "Oilaviy punkt" },
   { value: "laboratory", label: "Laboratoriya", short: "Laboratoriya" },
   { value: "diagnostic-center", label: "Diagnostika markazi", short: "Diagnostika" },
+  { value: "barbershop", label: "Sartaroshxona", short: "Sartaroshxona" },
+  { value: "beauty-salon", label: "Go‘zallik saloni", short: "Salon" },
+  { value: "spa-center", label: "SPA va massaj markazi", short: "SPA" },
 ]
+
+const BEAUTY_TYPES: InstitutionType[] = ["barbershop", "beauty-salon", "spa-center"]
+
+/** Healthcare vs beauty & wellness, derived from the institution type. */
+export function getInstitutionCategory(type: InstitutionType): ServiceCategory {
+  return BEAUTY_TYPES.includes(type) ? "beauty" : "medical"
+}
+
+export function isBeautyInstitution(clinic: Pick<Clinic, "type">) {
+  return getInstitutionCategory(clinic.type) === "beauty"
+}
 
 export function getInstitutionTypeLabel(type: InstitutionType) {
   return institutionTypes.find((t) => t.value === type)?.label ?? type

@@ -21,9 +21,9 @@ import { StatusBadge } from "@/components/shared/Badges"
 import { SafeImage } from "@/components/shared/SafeImage"
 import { appointmentTypeIcon } from "@/components/booking/BookingSummary"
 import { AppointmentTicket } from "./AppointmentTicket"
-import { appointmentTypeMeta } from "@/data/appointments"
+import { getAppointmentTypeMeta } from "@/data/appointments"
 import { getClinicById } from "@/data/clinics"
-import { getDoctorById } from "@/data/doctors"
+import { getDoctorById, providerName, getDoctorCategory } from "@/data/doctors"
 import { getSpecialtyName } from "@/data/specialties"
 import { useAppointments } from "@/hooks/useAppointments"
 import { formatLongDate } from "@/lib/schedule"
@@ -61,7 +61,7 @@ export function AppointmentCard({ appointment, status, onPrint }: AppointmentCar
             {doctor && (
               <SafeImage
                 src={doctor.photo}
-                alt={`Dr. ${doctor.fullName}`}
+                alt={providerName(doctor)}
                 fill
                 sizes="56px"
                 className="object-cover"
@@ -77,10 +77,10 @@ export function AppointmentCard({ appointment, status, onPrint }: AppointmentCar
             <h3 className="mt-2 truncate text-[16px] font-semibold">
               {doctor ? (
                 <Link href={`/doctors/${doctor.slug}`} className="hover:underline">
-                  Dr. {doctor.fullName}
+                  {providerName(doctor)}
                 </Link>
               ) : (
-                "Shifokor"
+                "Mutaxassis"
               )}
             </h3>
             {doctor && <p className="text-sm text-muted-foreground">{getSpecialtyName(doctor.specialty)}</p>}
@@ -106,7 +106,7 @@ export function AppointmentCard({ appointment, status, onPrint }: AppointmentCar
           </div>
           <div className="flex items-center gap-2 text-muted-foreground">
             <TypeIcon className="size-4 shrink-0" aria-hidden />
-            {appointmentTypeMeta[appointment.type].short}
+            {getAppointmentTypeMeta(appointment.type, getDoctorCategory(doctor)).short}
           </div>
         </div>
       </div>
@@ -142,7 +142,7 @@ export function AppointmentCard({ appointment, status, onPrint }: AppointmentCar
               <AlertDialogHeader>
                 <AlertDialogTitle className="text-lg font-semibold">Navbatni bekor qilasizmi?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  {doctor ? `Dr. ${doctor.fullName}` : "Shifokor"} qabuli — {formatLongDate(appointment.date)},{" "}
+                  {doctor ? providerName(doctor) : "Mutaxassis"} qabuli — {formatLongDate(appointment.date)},{" "}
                   {appointment.time}. Bu amalni ortga qaytarib bo‘lmaydi.
                 </AlertDialogDescription>
               </AlertDialogHeader>

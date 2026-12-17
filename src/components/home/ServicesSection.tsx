@@ -17,7 +17,15 @@ const hints: Partial<Record<SpecialtyId, string>> = {
   urolog: "siydik yo‘llari",
   endokrinolog: "gormonlar",
   laboratoriya: "tahlillar",
+  sartarosh: "erkaklar",
+  stilist: "ayollar",
+  massaj: "SPA",
 }
+
+// Interleave healthcare and beauty so both are visible in the first columns
+const medical = specialties.filter((s) => s.category === "medical")
+const beauty = specialties.filter((s) => s.category === "beauty")
+const ordered = medical.flatMap((m, i) => (beauty[i] ? [m, beauty[i]] : [m]))
 
 /** Two rows of icon chips that scroll horizontally together. */
 export function ServicesSection() {
@@ -26,7 +34,7 @@ export function ServicesSection() {
       <SectionHeading id="services-title" title="Xizmatlar" href="/doctors" />
       <div className="-mx-4 sm:-mx-6 lg:mx-0">
         <ul className="no-scrollbar grid auto-cols-max grid-flow-col grid-rows-2 gap-2.5 overflow-x-auto px-4 sm:px-6 lg:flex lg:flex-wrap lg:overflow-visible lg:px-0">
-          {specialties.map((s) => (
+          {ordered.map((s) => (
             <li key={s.id}>
               <Link
                 href={`/doctors?specialty=${s.id}`}

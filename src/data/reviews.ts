@@ -1,4 +1,4 @@
-import type { Review } from "@/types"
+import type { Review, ServiceCategory } from "@/types"
 import { hashString } from "@/lib/utils"
 
 /** DEMO DATA — illustrative patient feedback, not real reviews. */
@@ -26,6 +26,24 @@ const clinicReviewPool: Omit<Review, "id" | "daysAgo">[] = [
   { author: "Diyor L.", rating: 4, text: "Narxlar o‘rtacha, xizmat yaxshi. Kartadan to‘lash mumkin." },
 ]
 
+/** DEMO DATA — illustrative feedback for barbers, stylists and salons. */
+const beautyMasterPool: Omit<Review, "id" | "daysAgo">[] = [
+  { author: "Jasur M.", rating: 5, text: "Zo‘r usta, aytganimdek qilib berdi. Endi faqat shu yerga kelaman." },
+  { author: "Kamola R.", rating: 5, text: "Juda ehtiyotkor va sifatli ishlaydi. Natijadan juda mamnunman." },
+  { author: "Sardor A.", rating: 4, text: "Yaxshi chiqdi, faqat 10 daqiqa kutishga to‘g‘ri keldi." },
+  { author: "Malika T.", rating: 5, text: "Online navbat juda qulay — kelib, darhol xizmat oldim." },
+  { author: "Bekzod U.", rating: 5, text: "Professional yondashuv, asboblar toza. Tavsiya qilaman." },
+  { author: "Nodira S.", rating: 5, text: "Maslahatlari ham foydali bo‘ldi, uyda parvarish qilishni tushuntirib berdi." },
+]
+
+const beautyVenuePool: Omit<Review, "id" | "daysAgo">[] = [
+  { author: "Aziza K.", rating: 5, text: "Salon shinam, ustalar xushmuomala. Hammasi vaqtida boshlandi." },
+  { author: "Otabek N.", rating: 5, text: "Muhit zo‘r, choy-qahva bilan kutib olishdi. Narxlar ham me’yorida." },
+  { author: "Dilnoza Y.", rating: 4, text: "Xizmat yaxshi, dam olish kunlari biroz gavjum bo‘ladi." },
+  { author: "Shoxrux B.", rating: 5, text: "Navbatni ilova orqali oldim, kutmasdan kirdim. Juda qulay." },
+  { author: "Gulnoza E.", rating: 5, text: "Tozalik va sifat a’lo darajada." },
+]
+
 function pick(pool: Omit<Review, "id" | "daysAgo">[], seed: string, count: number): Review[] {
   const h = hashString(seed)
   const result: Review[] = []
@@ -36,12 +54,12 @@ function pick(pool: Omit<Review, "id" | "daysAgo">[], seed: string, count: numbe
   return result
 }
 
-export function getDoctorReviews(doctorId: string, count = 4) {
-  return pick(doctorReviewPool, doctorId, count)
+export function getDoctorReviews(doctorId: string, count = 4, category: ServiceCategory = "medical") {
+  return pick(category === "beauty" ? beautyMasterPool : doctorReviewPool, doctorId, count)
 }
 
-export function getClinicReviews(clinicId: string, count = 4) {
-  return pick(clinicReviewPool, clinicId, count)
+export function getClinicReviews(clinicId: string, count = 4, category: ServiceCategory = "medical") {
+  return pick(category === "beauty" ? beautyVenuePool : clinicReviewPool, clinicId, count)
 }
 
 /** Approximate 5→1 star distribution (percentages) for a given average rating. */

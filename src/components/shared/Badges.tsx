@@ -1,4 +1,4 @@
-import { Building2, CircleCheck, CircleX, Clock3, FlaskConical, Hospital, Landmark, ScanLine } from "lucide-react"
+import { Flower2, Scissors, Sparkles, Building2, CircleCheck, CircleX, Clock3, FlaskConical, Hospital, Landmark, ScanLine } from "lucide-react"
 import { getInstitutionTypeLabel } from "@/data/clinics"
 import { appointmentStatusMeta } from "@/data/appointments"
 import { cn } from "@/lib/utils"
@@ -11,6 +11,9 @@ const typeIcon: Record<InstitutionType, typeof Building2> = {
   "family-clinic": Landmark,
   laboratory: FlaskConical,
   "diagnostic-center": ScanLine,
+  barbershop: Scissors,
+  "beauty-salon": Sparkles,
+  "spa-center": Flower2,
 }
 
 /** Institution type pill. State institutions use a distinct teal tone. */
