@@ -11,7 +11,7 @@ import { MapFab } from "@/components/home/MapFab"
 export default function HomePage() {
   return (
     <div className="container-page pt-2 pb-10 lg:pt-6 lg:pb-20">
-      <h1 className="sr-only">Navbat ol — shifokor va ustalarga online navbat olish</h1>
+      <h1 className="sr-only">Online Navbat — shifokor va ustalarga online navbat olish</h1>
       <PromoBanners />
       <div className="mt-6 lg:mx-auto lg:mt-10 lg:max-w-3xl">
         <SearchWidget />

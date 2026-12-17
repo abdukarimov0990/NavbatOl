@@ -5,7 +5,7 @@ import { DemoNote, InfoShell } from "../InfoShell"
 
 export const metadata: Metadata = {
   title: "Yordam",
-  description: "NavbatOl bo‘yicha ko‘p beriladigan savollar.",
+  description: "Online Navbat bo‘yicha ko‘p beriladigan savollar.",
 }
 
 const faq = [

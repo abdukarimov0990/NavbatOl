@@ -6,7 +6,7 @@ import { DemoNote, InfoShell } from "../InfoShell"
 
 export const metadata: Metadata = {
   title: "Platforma haqida",
-  description: "NavbatOl — shifokorlar va tibbiyot muassasalariga online navbat olish platformasi.",
+  description: "Online Navbat — shifokorlar va tibbiyot muassasalariga online navbat olish platformasi.",
 }
 
 const points = [
@@ -21,7 +21,7 @@ export default function AboutPage() {
     <InfoShell plain
       eyebrow="Platforma haqida"
       title="Navbat uchun navbatda turmang"
-      lead="NavbatOl — O‘zbekistondagi shifokorlar, klinikalar, sartaroshxonalar va go‘zallik salonlariga online navbat olishni soddalashtiruvchi platforma."
+      lead="Online Navbat — O‘zbekistondagi shifokorlar, klinikalar, sartaroshxonalar va go‘zallik salonlariga online navbat olishni soddalashtiruvchi platforma."
     >
       <DemoNote />
       <div className="mt-3 grid gap-3 sm:grid-cols-2">

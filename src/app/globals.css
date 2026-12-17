@@ -29,7 +29,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* NavbatOl brand tokens */
+  /* Online Navbat brand tokens */
   --color-navy: var(--navy);
   --color-brand-50: var(--brand-50);
   --color-brand-100: var(--brand-100);
@@ -60,7 +60,7 @@
 }
 
 :root {
-  /* Visual language follows the NavbatOl mobile app: monochrome black actions,
+  /* Visual language follows the Online Navbat mobile app: monochrome black actions,
      light gray canvas, white rounded cards, soft mint rating pills. */
   --background: #f4f5f9;
   --foreground: #111113;

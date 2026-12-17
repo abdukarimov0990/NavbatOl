@@ -47,7 +47,7 @@ export function Prose({ children }: { children: React.ReactNode }) {
 export function DemoNote() {
   return (
     <p className="rounded-2xl bg-warning-soft px-4 py-3 text-sm text-amber-800">
-      NavbatOl hozirda MVP (demo) bosqichida. Saytdagi shifokorlar, muassasalar, sharhlar va jadvallar namunaviy
+      Online Navbat hozirda MVP (demo) bosqichida. Saytdagi shifokorlar, muassasalar, sharhlar va jadvallar namunaviy
       ma’lumotlardir; band qilingan navbatlar haqiqiy muassasalarga yuborilmaydi.
     </p>
   )

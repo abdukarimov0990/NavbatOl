@@ -5,12 +5,12 @@ import { ContactForm } from "./ContactForm"
 
 export const metadata: Metadata = {
   title: "Aloqa",
-  description: "NavbatOl jamoasi bilan bog‘lanish.",
+  description: "Online Navbat jamoasi bilan bog‘lanish.",
 }
 
 const cards = [
   { Icon: Phone, title: "Telefon", value: "+998 71 200 00 00", note: "Demo raqam" },
-  { Icon: Mail, title: "Elektron pochta", value: "salom@navbatol.uz", note: "Demo manzil" },
+  { Icon: Mail, title: "Elektron pochta", value: "salom@onlinenavbat.uz", note: "Demo manzil" },
   { Icon: Clock, title: "Ish vaqti", value: "Du–Ju, 09:00 – 18:00", note: "Toshkent vaqti" },
 ]
 

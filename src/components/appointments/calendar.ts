@@ -20,15 +20,15 @@ export function downloadIcs(appointment: Appointment) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//NavbatOl//Demo//UZ",
+    "PRODID:-//OnlineNavbat//Demo//UZ",
     "BEGIN:VEVENT",
-    `UID:${appointment.id}@navbatol.demo`,
+    `UID:${appointment.id}@onlinenavbat.demo`,
     `DTSTAMP:${icsDate(new Date())}`,
     `DTSTART:${icsDate(start)}`,
     `DTEND:${icsDate(end)}`,
     `SUMMARY:${escape(`Qabul: ${doctor ? providerName(doctor) : ""}`)}`,
     `LOCATION:${escape(location)}`,
-    `DESCRIPTION:${escape(`Bron raqami: ${appointment.id} (NavbatOl demo)`)}`,
+    `DESCRIPTION:${escape(`Bron raqami: ${appointment.id} (Online Navbat demo)`)}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ]
@@ -36,7 +36,7 @@ export function downloadIcs(appointment: Appointment) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement("a")
   a.href = url
-  a.download = `navbatol-${appointment.id}.ics`
+  a.download = `online-navbat-${appointment.id}.ics`
   document.body.appendChild(a)
   a.click()
   a.remove()

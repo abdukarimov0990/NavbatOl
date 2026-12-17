@@ -53,7 +53,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
       <AppTopBar
         title="Batafsil"
         fallbackHref="/clinics"
-        right={<ShareButton title={`${clinic.name} — Navbat ol`} variant="bar" />}
+        right={<ShareButton title={`${clinic.name} — Online Navbat`} variant="bar" />}
       />
 
       <div className="pb-32 lg:mx-auto lg:max-w-7xl lg:px-8 lg:pt-8 lg:pb-16">
@@ -118,7 +118,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[slug]"
               </div>
               <div className="mt-3 flex items-start justify-between gap-3">
                 <h1 className="text-[28px] leading-tight font-bold">{clinic.name}</h1>
-                <ShareButton title={`${clinic.name} — Navbat ol`} className="hidden lg:inline-flex" />
+                <ShareButton title={`${clinic.name} — Online Navbat`} className="hidden lg:inline-flex" />
               </div>
               <p className="mt-1 text-[17px] text-muted-foreground">
                 {clinic.city}, {clinic.district}

@@ -27,7 +27,7 @@ export function DoctorProfile({ doctor }: { doctor: Doctor }) {
     ...doctors.filter((d) => d.id !== doctor.id && d.specialty === doctor.specialty),
     ...doctors.filter((d) => d.id !== doctor.id && d.specialty !== doctor.specialty && d.clinicId === doctor.clinicId),
   ].slice(0, 6)
-  const shareTitle = `${providerName(doctor)} — Navbat ol`
+  const shareTitle = `${providerName(doctor)} — Online Navbat`
 
   return (
     <>

@@ -1,6 +1,6 @@
-# NavbatOl — online navbat olish platformasi (MVP frontend)
+# Online Navbat — online navbat olish platformasi (MVP frontend)
 
-NavbatOl is an Uzbek-language demo of a unified appointment booking platform for private clinics,
+Online Navbat is an Uzbek-language demo of a unified appointment booking platform for private clinics,
 state polyclinics and hospitals, laboratories and diagnostic centers.
 
 > **Demo only.** All doctors, institutions, reviews and schedules are fictional. Bookings, favorites and

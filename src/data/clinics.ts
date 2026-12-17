@@ -8,7 +8,7 @@ const ALL_WEEK = [0, 1, 2, 3, 4, 5, 6]
 
 /**
  * DEMO DATA — every institution below is fictional and exists only to
- * demonstrate the NavbatOl booking flow. Names, addresses and phone numbers
+ * demonstrate the Online Navbat booking flow. Names, addresses and phone numbers
  * do not refer to real organisations.
  */
 export const clinics: Clinic[] = [

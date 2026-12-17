@@ -17,20 +17,20 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://navbatol.uz"),
+  metadataBase: new URL("https://onlinenavbat.uz"),
   title: {
-    default: "NavbatOl — online navbat olish",
-    template: "%s | NavbatOl",
+    default: "Online Navbat — navbatni online oling",
+    template: "%s | Online Navbat",
   },
   description:
     "Shifokorlar, klinikalar, sartaroshxonalar va go‘zallik salonlarini toping. O‘zingizga qulay vaqtni tanlang va navbatingizni online band qiling.",
-  applicationName: "NavbatOl",
+  applicationName: "Online Navbat",
   keywords: ["shifokor", "sartarosh", "go‘zallik saloni", "navbat", "klinika", "poliklinika", "online navbat", "Toshkent", "O‘zbekiston"],
   openGraph: {
     type: "website",
     locale: "uz_UZ",
-    siteName: "NavbatOl",
-    title: "NavbatOl — online navbat olish",
+    siteName: "Online Navbat",
+    title: "Online Navbat — navbatni online oling",
     description: "Shifokorlar va tibbiyot muassasalariga online navbat olish platformasi.",
   },
 }

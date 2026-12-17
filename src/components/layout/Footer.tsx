@@ -45,7 +45,7 @@ export function Footer() {
                 <Phone className="size-4 text-slate-500" aria-hidden /> +998 71 200 00 00 (demo)
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="size-4 text-slate-500" aria-hidden /> salom@navbatol.uz (demo)
+                <Mail className="size-4 text-slate-500" aria-hidden /> salom@onlinenavbat.uz (demo)
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin className="size-4 text-slate-500" aria-hidden /> Toshkent, O‘zbekiston
@@ -70,7 +70,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 NavbatOl. MVP demo versiyasi.</p>
+          <p>© 2026 Online Navbat. MVP demo versiyasi.</p>
           <p className="max-w-xl sm:text-right">
             Saytdagi barcha shifokorlar, muassasalar, sharhlar va jadval namunaviy (demo) ma’lumotlardir. Navbatlar
             haqiqiy muassasalarga yuborilmaydi.

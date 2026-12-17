@@ -12,7 +12,7 @@ export default function TermsPage() {
           <section>
             <h2>1. Umumiy qoidalar</h2>
             <p>
-              NavbatOl platformasidan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz. Platforma tibbiy
+              Online Navbat platformasidan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz. Platforma tibbiy
               maslahat bermaydi va shifokor ko‘rigini almashtirmaydi.
             </p>
           </section>
